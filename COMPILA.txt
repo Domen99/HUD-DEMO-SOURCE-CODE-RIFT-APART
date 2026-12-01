@@ -1,0 +1,12 @@
+LEVELUP 3D 0.24 - come ricompilare winhttp.dll / how to rebuild winhttp.dll (MinGW-w64, da Linux/WSL o MSYS2)
+
+  sh build.sh          -> out/winhttp.dll
+
+File:
+  src/levelup3d.c                 la mod (agganci, arma 3D davanti al pannello del level up)
+  proxy/winhttp_names.h           le 11 funzioni di winhttp.dll che il gioco usa, passate a quella di Windows
+  proxy/winhttp_stubs.S, .def     i salti verso la winhttp.dll vera (System32)
+  third_party/minhook             MinHook (licenza BSD, vedi LICENSE.txt)
+  version.rc                      informazioni di versione della DLL (autore, descrizione) / DLL version info
+
+Serve / Needs: MinGW-w64 (x86_64-w64-mingw32-gcc, x86_64-w64-mingw32-windres)

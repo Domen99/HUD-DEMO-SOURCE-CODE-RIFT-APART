@@ -1,0 +1,26 @@
+#include <winver.h>
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,24,0,0
+PRODUCTVERSION 0,24,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "DOMEN"
+      VALUE "FileDescription", "LEVELUP 3D - 3D weapon in the level up (HUD-DEMO-RESTORED mod for Ratchet & Clank: Rift Apart)"
+      VALUE "FileVersion", "0.24"
+      VALUE "InternalName", "levelup3d"
+      VALUE "OriginalFilename", "winhttp.dll"
+      VALUE "ProductName", "HUD-DEMO-RESTORED"
+      VALUE "ProductVersion", "0.24"
+      VALUE "LegalCopyright", "DOMEN - open source, see the included source code"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

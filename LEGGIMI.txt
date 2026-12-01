@@ -1,0 +1,50 @@
+LEVELUP 3D 0.15 - l'arma 3D nel level up (Ratchet & Clank: Rift Apart)
+
+Mod separata: e' winhttp.dll nella cartella del gioco. Non tocca ARSENAL (faultrep.dll), HUD LIVE (pdh.dll),
+ACTOR SPAWNER (winmm.dll) e non usa rivet.toml.
+
+Cosa fa: quando un'arma sale di livello, davanti al riquadro del level up compare il modello vero dell'arma
+(lo stesso attore che usa il negozio) e gira su se stesso. Sparisce quando il riquadro se ne va.
+
+File nella cartella del gioco:
+  winhttp.dll           la mod (per toglierla basta cancellarla)
+  levelup3d.txt         posizione, dimensione, rotazione (la scrive XP RING TOOL, sezione Level up arma)
+  levelup3d_cmd.txt     i comandi "prova" del tool (pulsante "Fai partire il level up")
+  levelup3d.log         cosa e' successo (da mandare se qualcosa non va)
+
+Novita' 0.7:
+  riquadro = 1.4      il riquadro del level up e' stato ingrandito dal tool (Grandezza del riquadro nel gioco %):
+                      l'arma segue il nuovo centro e le misure x / y si allargano insieme al riquadro
+  sopra_hud = 0/1/2   prova per disegnare l'arma sopra l'HUD (0 normale, 1 prova A, 2 prova B);
+                      vale dal prossimo level up, nel log si leggono i valori di HUD e arma
+
+Novita' 0.8 (prove per l'arma sopra l'HUD):
+  levelup3d_prova.txt (non lo scrive il tool):  prova_vicino = 0.25   arma a 25 cm dalla telecamera sulla stessa linea
+  nel log: grandezza delle righe della matrice dell'HUD e sua distanza dalla telecamera
+
+Novita' 0.9 (riquadro del level up in 3D):
+  levelup3d_prova.txt:  riquadro_3d = 1          il riquadro del level up su un attore a parte (actors/levelup3d/levelup3d_card.actor,
+                                                 dentro lo stage HUD) con un materiale che rispetta la profondita'
+                        riquadro_distanza = 1.0  metri dalla telecamera (stessa posizione sullo schermo)
+                        arma_davanti = 0.7       l'arma al massimo a questa frazione della distanza del riquadro (piu' piccola, stesso aspetto)
+
+Novita' 0.10 (come la Extended Gameplay Demo):
+  levelup3d_prova.txt:  attendi_x = 1       il level up resta aperto finche' non premi X (A sul controller Xbox / Spazio, Invio o E)
+                        ferma_gioco = 1     il gioco si ferma mentre il level up e' aperto (dopo l'apertura)
+                        giro_iniziale = 60  l'arma entra girando di questi gradi...
+                        giro_tempo = 0.55   ...in questi secondi
+  Apertura e chiusura del riquadro: src/lvl_anim.js (aggiunto in fondo a CLEvents_Symbols_HUD_HUD.js nello stage)
+
+Novita' 0.11:
+  riquadro_3d = 2   il riquadro del level up resta nel modello dell'HUD (pezzo a parte con materiale che rispetta la profondita');
+                    mentre il level up e' aperto tutto l'HUD viene avvicinato alla telecamera (stesso aspetto) a riquadro_distanza metri
+
+Novita' 0.12: con riquadro_3d = 2, mentre il level up e' aperto l'HUD perde il bit 0x20000000 (+0x80 dello scene object) che lo disegna sopra a tutto (bit_sopra = 20000000, 0 = non toccare)
+Novita' 0.13: toglie anche i bit 20c0 della u16 a +0x84 (bit_sopra84) mentre il level up e' aperto
+Novita' 0.14: riquadro_3d e le altre chiavi si leggono anche da levelup3d.txt (XP RING TOOL: 'arma sopra il riquadro'); attendi_x / ferma_gioco / giro_iniziale spenti di base
+Novita' 0.15: funziona anche quando l'arma che sale di livello non e' quella in mano (prima veniva ignorata)
+Novita' 0.23 (versione per Nexus Mods): tolta la chiusura del level up con X (attendi_x, era gia' spenta di base).
+  Leggeva tastiera e controller PlayStation: niente di pericoloso, ma gli antivirus segnalano quel tipo di codice.
+  Aggiunte le informazioni di versione nella DLL (autore DOMEN).
+Novita' 0.24: come la faultrep.dll di ARSENAL, la DLL espone solo le 11 funzioni di winhttp che RiftApart.exe usa
+  (prima era una copia completa con tutte le 65 funzioni di Windows, cosa che gli antivirus segnalano).
